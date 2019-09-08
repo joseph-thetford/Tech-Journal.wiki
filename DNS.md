@@ -1,4 +1,6 @@
 # Domain Name System (DNS)
+Source: https://www.cloudflare.com/learning/dns/what-is-dns/
+
 The Domain Name Service translates domain names into IP addresses for applications such as web browsers to direct to. A good analogy is a phone book.
 
 DNS Servers Involved in the translation:
