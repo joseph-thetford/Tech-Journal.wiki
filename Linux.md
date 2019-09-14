@@ -5,7 +5,13 @@
     * -l - shows more info on the contents
 * tree - Shows the contents of the directory and every directory within until no more directories can be shown.
 * ~ - shortcut to the home directory
+* sudo - execute command with root privileges.
+    * -i - Remain in root until 'exit' command
+* history - shows all command inputs since .bash_history was cleared
+    * | head -n x - shows the last x entries in .bash history
+* cat - view the contents of a file
 ## Configuration
 * adduser (username) - creates a new user for the system
 * passwd (username) - creates or changes a password for the specified user
-* 
+* nmtui - opens a GUI for configuring network settings
+    * Set static IP address: Edit a Connection > (select interface) > From here changes can be made to the IP address, Gateway, DNS server(s), and search domains. Make sure IPv4 Configuration is set to manual.
