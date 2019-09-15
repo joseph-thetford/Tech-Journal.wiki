@@ -14,4 +14,4 @@
 * adduser (username) - creates a new user for the system
 * passwd (username) - creates or changes a password for the specified user
 * nmtui - opens a GUI for configuring network settings
-    * Set static IP address: Edit a Connection > (select interface) > From here changes can be made to the IP address, Gateway, DNS server(s), and search domains. Make sure IPv4 Configuration is set to manual.
+    * Set static IP address via nmtui: Edit a Connection > (select interface) > From here changes can be made to the IP address, Gateway, DNS server(s), and search domains. Make sure IPv4 Configuration is set to manual for a static IPv4 address.
