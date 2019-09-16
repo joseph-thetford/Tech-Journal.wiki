@@ -22,3 +22,8 @@ ADDS provides a central directory to those authorized that can be used to access
 * Follow link to promote server to domain controller
 
 * After this, set up [[DNS]]
+
+### Create named domain user:
+From Server Manager:
+* Under AD DS, _RC_ ad01-joe > "Active Directory Users and Computers" > _RC_ User > select new > User
+* Change wks01 network settings so that the preferred DNS server is ad01-joe's IP address.
