@@ -4,7 +4,7 @@
 * Comes as a client and a server
 * Essential for large scale networks
 * Steps:
-    * DHCP Discover: Host broadcasts a search for a DHCP server
+    * DHCP Discover: Host broadcasts a search for a DHCP server on the network to obtain an IP address.
     * DHCP Offer: DHCP servers sends an available IP address to the host for it to use. The host will choose the first IP address it receives.
     * DHCP Request: Host sends its claim of the received IP address to the DHCP server.
     * DHCP Acknowledgement (DHCPACK): DHCP server sends the IP address back to the host along with the Subnet Mask, DNS, and default gateway address. This address is leased out for a specified amount of time before it is returned to the DHCP server so that it can be used for other hosts.
