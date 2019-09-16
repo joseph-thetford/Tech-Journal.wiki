@@ -34,6 +34,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
     default-lease-time 3600 #for one hour
 
     max-lease-time 14400 #for four hours
+}
     
 * systemctl start dhcpd #to start dhcp
 * system status dhcpd #to check if running
