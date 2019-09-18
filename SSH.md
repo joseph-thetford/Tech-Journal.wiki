@@ -1,6 +1,6 @@
 # Secure Shell
 ## Introduction
-Secure Shell (SSH) is used to open a system's terminal remotely.
+Secure Shell (SSH) is used to send commands to another host's operating system remotely.
 * Default SSH port: 22
 ## How to connect
 On the controlling host:
