@@ -9,4 +9,5 @@ On the controlling host:
 ## How to disable root privileges for SSH access:
 On the system potentially being controlled:
 * vi /etc/ssh/sshd_config
-* Change Line PermitRootLogin **yes** to **no**
+* Change Line PermitRootLogin **yes**
+    * to **no**
