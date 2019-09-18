@@ -11,3 +11,4 @@ On the system potentially being controlled:
 * vi /etc/ssh/sshd_config
 * Change Line PermitRootLogin **yes**
     * to **no**
+* systemctl restart ssh
