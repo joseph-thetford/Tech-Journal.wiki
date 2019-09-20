@@ -11,7 +11,18 @@
     * | head -n x - shows the last x entries in .bash history
 * cat - view the contents of a file
 ## Configuration
-* adduser (username) - creates a new user for the system
-* passwd (username) - creates or changes a password for the specified user
+* useradd **(username)** - creates a new user for the system
+* passwd **(username)** - creates or changes a password for the specified user
 * nmtui - opens a GUI for configuring network settings
     * Set static IP address via nmtui: Edit a Connection > (select interface) > From here changes can be made to the IP address, Gateway, DNS server(s), and search domains. Make sure IPv4 Configuration is set to manual for a static IPv4 address.
+## File Permissions
+* ls -ld - view permissions of a directory (but not its contents)
+    * r - read
+    * w - write
+    * x - execute (traverse a directory)
+* groupadd (group name) - creates a new group that users can be assigned to.
+* usermod -aG **(group name) (user name)** - adds user to the group
+* (as root): su - **(username)** - impersonate another user
+* echo **(text)** > **(file)** - writes to a file
+* chgroup **(group name)** - /**(directory)**/ - apply group to the directory
+* chmod g+w /**(directory)**/
