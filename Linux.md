@@ -23,6 +23,14 @@
 * groupadd (group name) - creates a new group that users can be assigned to.
 * usermod -aG **(group name) (user name)** - adds user to the group
 * (as root): su - **(username)** - impersonate another user
-* echo **(text)** > **(file)** - writes to a file
+* echo **(text)** > **(file)** - writes over a file
+    * >> to append
 * chgroup **(group name)** - /**(directory)**/ - apply group to the directory
-* chmod g+w /**(directory)**/
+* chmod g+w **(directory or file)** - allow group to write to directory/file
+* chmod o-rwx **(directory/file)** - cuts off permissions for others
+    * replace end with * to apply to all files in the current directory.
+* File permissions can also be configured with binary
+    * u g o
+    * x w r
+    * 1 2 4
+        * Example: chmod 741 #user has all three permissions, group has read permissions, others only have execute permissions.
