@@ -25,7 +25,7 @@
 * (as root): su - **(username)** - impersonate another user
 * echo **(text)** > **(file)** - writes over a file
     * ">>" to append
-* chgrp **(group name)** - /**(directory)**/ - apply group to the directory
+* chgrp **(group name)** /**(directory)**/ - apply group to the directory
 * chmod g+w **(directory or file)** - allow group to write to directory/file
 * chmod o-rwx **(directory/file)** - cuts off permissions for others
     * replace end with * to apply to all files in the current directory.
