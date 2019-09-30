@@ -26,7 +26,7 @@ OPNsense is an open source firewall that released as a fork of pfSense in 2015 a
 * Set interface IP address
     * Set WAN interface
     * Do not use DHCP
-    * Enter address 10.0.17.X
+    * Enter address 10.0.17.144
     * 24
     * upstream gateway: 10.0.17.2
     * IPv4 name server: 10.0.17.2
