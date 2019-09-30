@@ -8,7 +8,9 @@
     * Search Domain: joe.local
     * Hostname: dhcp01-joe
 * add named user:
-    * add user (username)
+    * add user (UserName)
+* add user to wheel group:
+    * usermod –aG wheel (UserName)
 * double check by pinging fw01, ad01, and google.com
 * Add PTR to DNS configuration on ad01
 * Access with SSH from ad01
