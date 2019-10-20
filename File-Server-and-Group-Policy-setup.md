@@ -36,3 +36,18 @@
 * For permissions, add Sales-Users Group with full control
 * Remove "Everyone has access to the share"
 * Alice should be able to read/write, Bob should not
+## Group Policy Mapping Network Drives
+* Make sure the target drive is accessible to those who should have it, make sure there's a share
+* AD02 > Server Manager > Group Policy Management
+* Create new group policy
+* Apply Group(s, users or computers) that you wish to assign the policy
+* __RC__ new Group Policy > Edit
+* Go to User Configuration > Preferences > Windows Settings > Drive Maps
+* __RC__ blank space > New > Mapped Drive
+* Set location (ex: \\fs01-joe\Sales-Users)
+* check reconnect
+* Set Drive letter (S:)
+* Label as something relevant (Sales Access)
+* Check Show this Drive
+* Hit OK
+* Gpupdate / force and reboot all systems
