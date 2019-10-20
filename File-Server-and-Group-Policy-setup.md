@@ -37,6 +37,7 @@
 * Remove "Everyone has access to the share"
 * Alice should be able to read/write, Bob should not
 ## Group Policy Mapping Network Drives
+Source: https://community.spiceworks.com/how_to/79280-mapping-network-drives-folders-via-group-policy
 * Make sure the target drive is accessible to those who should have it, make sure there's a share
 * AD02 > Server Manager > Group Policy Management
 * Create new group policy
