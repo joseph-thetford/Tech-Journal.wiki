@@ -26,7 +26,7 @@
 * Enter html code
 * systemctl restart httpd
     * This can also be done with a .php file
-##Linux Domain Join
+## Linux Domain Join
 * On Linux system
     * sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd
     * realm join --user=joe.thetford-adm@joe.local joe.local
