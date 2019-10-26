@@ -2,11 +2,18 @@
 * Boot up file server
 * Set admin user and password for the file server
 * set IP, Subnet Mask, DNS Server, and Server Name using sconfig
+    * IP = 10.0.5.8
+    * Subnet Mask = 255.255.255.0
+    * Gateway = 10.0.5.2
+    * Hostname = fs02-joe
+    * DNS = 10.0.5.6
 * Reboot server
 * Join Active Directory via sconfig > Domain/Workgroup
+    * joe.local
+    * authorize with joe.thetford-adm and associated password
 * Reboot again
 * login with adm (joe.thetford-adm) account
-## Use RSAT to manage Active Directory
+## Use Remote Server administration Tools (RSAT) to manage Active Directory
 * Boot up ad02
 * log in as named domain admin
 * Open Server Manager > Add Roles and Features
