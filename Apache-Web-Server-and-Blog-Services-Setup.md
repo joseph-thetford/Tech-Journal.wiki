@@ -57,5 +57,11 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ap
 * cp wp-config-sample.php wp-config.php
 * nano wp-config.php
     * Change 2nd parameter in each method to those set prior (for the first 3)
+## Upgrade PHP
+* rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+* rpm -Uvh https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+* nano /etc/yum.repos.d/remi.repo
+* enable remi and highest version of remi (5.6.40)
+* yum -y upgrade php*
 ### Navigate to 10.0.5.4/wp-login.php
 * Configure, it's straightforward
