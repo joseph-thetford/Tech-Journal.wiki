@@ -24,6 +24,7 @@
 * vi /etc/ssh/sshd_config
 * change PermitRootLogin parameter to "no"
 * service sshd restart
+## Install/Configure Blog
 ### Install MySQL (MariaDB)
 Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7
 * yum install mariadb-server mariadb
@@ -34,7 +35,6 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ap
 
 * yum install php php-mysql
 * systemctl restart httpd
-## Install/Configure Blog
 ### Create MySQL DB and User
 * mysql -u root -p
 * (login)
