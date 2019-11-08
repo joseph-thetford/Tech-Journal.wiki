@@ -15,8 +15,44 @@
 * sudo yum install httpd
 * sudo firewall-cmd --zone=public --permanent --add-port 80/tcp
 * sudo firewall-cmd --zone=public --permanent --add-port 443/tcp
-* systemctl enable httpd
 * systemctl start httpd
+* systemctl enable httpd
 * systemctl status httpd
 ### Secure SSH
-* 
+* vi /etc/ssh/sshd_config
+* change PermitRootLogin parameter to "no"
+* service sshd restart
+### Install MySQL (MariaDB)
+Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7
+* yum install mariadb-server mariadb
+* systemctl start mariadb
+* mysql_secure_installation
+* Enter blank password and set new one
+* systemctl enable mariadb
+
+* yum install php php-mysql
+* systemctl restart httpd
+### Create MySQL DB and User
+* mysql -u root -p
+* (login)
+* create database (blog name);
+* create user (username)@localhost identified by 'password';
+* grant all privileges on (blog name).* to (username)@localhost identified by 'password';
+* flush privileges
+* exit
+### Install Wordpress
+* yum install php-gd
+* service httpd restart
+* cd ~
+* wget http://wordpress.org/latest.tar.gz
+* tar xzvf latest.tar.gz
+* rsync -avP ~/wordpress/ /var/www/html/
+* mkdir /var/www/html/wp-content/uploads
+* chown -R apache:apache /var/www/html/*
+### Configure Wordpress
+* cd /var/www/html
+* cp wp-config-sample.php wp-config.php
+* nano wp-config.php
+    * Change 2nd parameter in each method to those set prior (for the first 3)
+### Navigate to 10.0.5.4/wp-login.php
+* Configure, it's straightforward
