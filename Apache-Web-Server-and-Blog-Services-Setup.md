@@ -18,6 +18,8 @@
 * systemctl start httpd
 * systemctl enable httpd
 * systemctl status httpd
+* remove welcome.conf from /var/www/html/
+* create index.html
 ### Secure SSH
 * vi /etc/ssh/sshd_config
 * change PermitRootLogin parameter to "no"
@@ -32,6 +34,7 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ap
 
 * yum install php php-mysql
 * systemctl restart httpd
+## Install/Configure Blog
 ### Create MySQL DB and User
 * mysql -u root -p
 * (login)
