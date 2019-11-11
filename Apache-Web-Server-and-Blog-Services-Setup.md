@@ -66,6 +66,10 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ap
 ### Navigate to 10.0.5.4/wp-login.php
 * Configure, it's straightforward
 
+### Set new default webpage (**work in progress**)
+* vi /etc/httpd/httpd.conf
+* DirectoryIndex (filename) (backup file name)
+
 ***
 
 Sources: 
