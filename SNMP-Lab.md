@@ -1,8 +1,8 @@
 # SNMP Lab
 ## New topics
 * [[TCPDump]]
-* [[SNMP]]
-* 
+* [[SNMP Basics]]
+* [[]]
 
 ## Setup
 ### Configure SNMP on fw01
