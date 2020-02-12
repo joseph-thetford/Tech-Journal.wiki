@@ -1,4 +1,8 @@
 # New OS Lab
+## New Topics
+* [[CentOS 8]]
+* [[Cockpit]]
+* [[NMCLI]]
 ## CentOS 8 Initial Setup
 Create named sudo user:
 * sudo adduser [username]
