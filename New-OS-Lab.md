@@ -1,7 +1,7 @@
 # New OS Lab
 ## New Topics
-* [[CentOS 8]]
-* [[Cockpit]]
+* 
+* 
 * [[NMCLI]]
 ## CentOS 8 Initial Setup
 Create named sudo user:
@@ -24,6 +24,19 @@ Disable root SSH access:
 * systemctl restart NetworkManager
     * (You may have to reboot for the settings to take effect)
 * nmcli device show #shows configuration settings
+
+## Joining CentOS to domain
+Install required packages:
+* sudo yum install sssd realmd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation openldap-clients policycoreutils-python -y
+
+Configure resolv
+    * sudo vi /etc/resolv.conf
+`search joe.local
+nameserver 10.0.5.5`
+
+Join Domain:
+* realm join --user=joe.thetford-adm joe.local
+* Enter password
 
 ## Adding a remote SSH host in Cockpit:
 * System must be available for ssh
