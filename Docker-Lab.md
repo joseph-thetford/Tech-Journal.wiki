@@ -64,4 +64,9 @@ Stop testapp
 ## WordPress with Docker
 * mkdir my_wordpress/
 * cd my_wordpress/
-vi docker-compose.yml
+vi docker-compose.yml # and enter the following:
+![docker-compose.yml for wordpress](https://user-images.githubusercontent.com/54678845/74688141-8c62e800-51a4-11ea-874d-9c566188fbc3.png)
+
+* docker-compose up -d
+* In browser navigate to http://docker01-joe
+* Go through initial WordPress configuration
