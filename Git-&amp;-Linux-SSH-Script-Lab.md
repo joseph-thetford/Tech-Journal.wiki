@@ -38,10 +38,8 @@ Copy **public** key to github repo
 SSH Hardening Script
 * On client system (docker01) pull git repository
 
-RSA User Script
-`new_user=$1
-sudo useradd -m -d /home/$new_user -s /bin/bash $new_user
-`
+"Create RSA User" Script:
 
+https://github.com/joseph-thetford/Tech-Journal/blob/master/SYS265/secure-ssh.sh
 
 
