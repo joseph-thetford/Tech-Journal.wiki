@@ -67,7 +67,7 @@ You can now target the webmin tagged host(s) with the previous ansible commands 
 Install Webmin playbook from Ansible Galaxy
 * _ansible-galaxy install semuadmin.webmin -p roles/_
 * _vi webmin.yml_
-* Playbook file can be found here: 
+* Playbook file can be found here: https://github.com/joseph-thetford/Tech-Journal/blob/master/SYS265/controller/webmin.yml
 
 Execute the Webmin Playbook
 * ansible-playbook -i inventory.txt roles/webmin.yml
@@ -85,11 +85,11 @@ Execute Ansible Configuration Script
 
 Create Windows Variables in Ansible
 * (On controller01 in the ansible directory) _vi inventory.txt_
-* Reference inventory.txt:
+* Reference inventory.txt: https://github.com/joseph-thetford/Tech-Journal/blob/master/SYS265/controller/inventory.txt
 
 Configure chocolatey for installing/uninstalling software on Windows
 * (On controller01 in roles directory) _vi windows_software.yml_
-* Reference windows_software.yml:
+* Reference windows_software.yml: https://github.com/joseph-thetford/Tech-Journal/blob/master/SYS265/controller/windows_software.yml
     * Under win_chocolatey, you can set the names of the software that you want to act upon and whether you want to install or uninstall (present/absent) them.
 
 Execute Playbook
