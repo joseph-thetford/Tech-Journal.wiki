@@ -37,7 +37,7 @@ Set private key to only require a password every four hours
 
 ## Ansible Setup
 Create Ansible Subdirectory and Inventory File
-* _cd /hoome/deployer_
+* _cd /home/deployer_
 * _mkdir -p ansible/roles_
 * _cd ansible_
 * _vi inventory.txt_
