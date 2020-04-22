@@ -15,10 +15,9 @@ You should now be in the mysql shell
 * UPDATE mysql.user SET Password = PASSWORD('SYS265') WHERE User = 'root';
 * FLUSH PRIVILEGES;
 * CREATE DATABASE nextcloud;
-* INSERT INTO mysql.user (User,Host,authentication_string,ssl_cipher,x509_issuer,x509_subject)
-VALUES('user','localhost',PASSWORD('password'),'','','');
-FLUSH PRIVILEGES;
-GRANT ALL PRIVILEGES ON nextcloud.* to user@localhost
+* INSERT INTO mysql.user (User,Host,authentication_string,ssl_cipher,x509_issuer,x509_subject) VALUES('user','localhost',PASSWORD('password'),'','','');
+* FLUSH PRIVILEGES;
+* GRANT ALL PRIVILEGES ON nextcloud.* to user@localhost
 
 ## Docker Configuration
 * Make nextcloud Directory
