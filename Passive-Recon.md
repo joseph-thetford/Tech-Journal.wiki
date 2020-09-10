@@ -23,4 +23,4 @@ _metagoofil -d [domain] -t [filetype] -l [number of searches] -n [number of file
 **(for more parameters: metagoofil -h)**
 
 ## Issues
-* Google blocked searches when using theHarvester and Metagoofil
+* Google blocked searches when using theHarvester and Metagoofil after accidentally including the google dorks argument in a Harvest command. Reboot seemed to fix it.
