@@ -11,7 +11,7 @@ Configure an interface: (config)`interface FastEthernet 0/x`
 Configure a range of interfaces: (config)`interface range FastEthernet 0/x-y`
 * Will display **(config-if-range)** at the input field when enabled
 
-Defines vlan for selected port(s): (config-if/-range)`switcchport access vlan x`
+Defines vlan for selected port(s): (config-if/-range)`switchport access vlan x`
 
 Turn on routing for multilayer switches: (config)`ip routing`
 
