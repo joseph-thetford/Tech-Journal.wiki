@@ -1,4 +1,3 @@
-# Host Discovery and Port Scanning
 ## NMAP
 * Find a list of live hosts on the fast ICMP blocking 192.168.4.240/28 network: `nmap 192.168.4.240/28 -Pn -T5 -PS`
 * SYN scan for port 80 using a file: `sudo nmap -iL hostList.txt -sS -p 80 -T5
