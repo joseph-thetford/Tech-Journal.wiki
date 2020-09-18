@@ -128,7 +128,7 @@ You should be able to ping google.com from log01
 
 4. Check to see if rsyslog is listening on the right ports: `sudo netstat -tupan | grep 514`
 
-5. Create the file /etc/rsyslog.d/sec350.conf that reflects the following:
+5. On web01 create the file /etc/rsyslog.d/sec350.conf that reflects the following:
 
     `user.notice@172.16.50.5`
 
