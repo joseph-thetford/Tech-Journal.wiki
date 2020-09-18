@@ -65,10 +65,24 @@ Remember the following:
 ## Generate auth logs on fw01 and log01
 1. SSH into the jumpbox via PuTTY on the viewportal VDI (NOT cyber.local RDP): 192.168.4.32:2222
 2. login using cyber.local credentials
-3. `ssh vyos@10.0.17.150`
+3. `ssh vyos@10.0.17.140`
 4. `ssh joe@172.16.50.3`
 5. logger -t SEC350 "SSH from SEC350.Cyberr.Local -> FW01 -> WEB01"
 
 This will show up in splunk when the following search parameters are entered:
 
 `index="remote-syslog" process=sshd "fw1-joe" OR "web01-joe"`
+
+## New VyOS User
+1. (on fw01) `configure`
+2. `set system login user [name] full-name "[full name]"`
+3. `set system login user [name] authentication plaintext-password [password]`
+4. `commit` and `save`
+5. `exit`
+6. `sudo usermod -aG root joe`
+
+## RSA SSH keypair
+1. (on client system): `ssh-keygen -t rsa`
+
+    Enter new password, don't forget it
+2. ssh-copy-id [user]@[host address]
