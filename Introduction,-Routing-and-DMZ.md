@@ -56,10 +56,10 @@ You should now be able to ping google.com
 Make sue that web01 is on the DMZ network in vsphere
 
 `nmtui` and set the following:
-    * IPv4 Address: 172.16.50.3/29
-    * Gateway: 172.16.50.2
-    * DNS server: 8.8.8.8
-    * Hostname: web01-joe
+* IPv4 Address: 172.16.50.3/29
+* Gateway: 172.16.50.2
+* DNS server: 8.8.8.8
+* Hostname: web01-joe
 
 Create new sudo user:
 1. useradd [name]
