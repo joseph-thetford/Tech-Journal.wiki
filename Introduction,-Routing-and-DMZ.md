@@ -39,7 +39,7 @@ Host-name will not appear until exit to logout
 (In configure mode)
 1. `show interfaces` to show interface names and associated MAC addresses
     * `delete interfaces ethernet [name] address dhcp` will remove dhcp configuration on an interface
-2. `set intyerfaces ethernet [name] address [ip address]
+2. `set interfaces ethernet [name] address [ip address]`
 3. `set interface ethernet [name] description [Description]` to set a new description for the interface, use this to designate what network interfaces are connected to.
 3. Always always always `commit` and `save` to apply changes
 
