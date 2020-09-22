@@ -33,3 +33,7 @@ On Core Switch/Router:
 1. `interface vlan [dhcp client vlan #]`
 2. `ip helper-address [DHCP server IP]` (no subnet mask)
 3. Repeat for each desired VLAN
+
+## Show interfaces
+
+(from enable) `show ip interface`
