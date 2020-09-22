@@ -25,7 +25,7 @@ Repeat logging tests:
 You can now see SSH attempts to connect to web01
 
 ## Fw01 authpriv Config
-1. (On fw01): `set system syslog host 172.16.50.5 facility authpriv level info
+1. (On fw01): `set system syslog host 172.16.50.5 facility authpriv level info`
 2. `commit` and `save`
 3. logout and log back in to send authentication events to log01
 
