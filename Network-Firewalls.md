@@ -23,7 +23,7 @@ Always remember to `commit` and `save`
 2. `set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3`
 3. `set firewall name WAN-to-DMZ rule 10 destination port 80`
 4. `set firewall name WAN-to-DMZ rule 10 protocol tcp`
-5. `set firewall name WAN-to-DMZ rule 10 description "Allow WAN Access to Web01 HTTP"
+5. `set firewall name WAN-to-DMZ rule 10 description "Allow WAN Access to Web01 HTTP"`
 6. `commit` and `save`
 
 ## Allow authorized connections initiated from the WAN
