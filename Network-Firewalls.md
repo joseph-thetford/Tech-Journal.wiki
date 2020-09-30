@@ -31,3 +31,12 @@ Always remember to `commit` and `save`
 2. `set firewall name DMZ-to-WAN rule 1 state established enable`
 3. `commit` and `save`
 
+Skip step two to allow all traffic through the firewall.
+
+**Or**
+
+`set firewall name DMZ-to-WAN rule 1 state established disable` if already enabled.
+
+### More useful info
+
+Show Firewall Rules: `show firewall name WAN-to-DMZ`
