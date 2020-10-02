@@ -40,3 +40,14 @@ Skip step two to allow all traffic through the firewall.
 ### More useful info
 
 Show Firewall Rules: `show firewall name WAN-to-DMZ`
+
+## Tunneling
+
+### Port forwarding on fw1
+1. `set nat destination rule 10 description "Port forwarding HTTP from WAN to Web01"`
+2. `set nat destination rule 10 destination port 80`
+3. `set nat destination rule 10 inbound-interface eth0`
+4. `set nat destination rule 10 protocol tcp`
+5. `set nat destination rule 10 translation address 172.16.50.3`
+
+The WAN should now be able to access web01 via WAN firewall address (10.0.17.140)
