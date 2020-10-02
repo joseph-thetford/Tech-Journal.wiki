@@ -27,8 +27,12 @@ Where:
 ## PAT
 Create address pool: `ip nat pool [pool name] [IP minimum value] [IP maximum value] netmask [netmask]`
 
-Create access list: `access-list [list name] permit [network address] [wildcard mask]`
+Create access list: `access-list [list number] permit [network address] [wildcard mask]`
 * Decides what IPs can use the pool
 * wildcard masks state what IPs in a network can be used
+* More than one network address can be assigned to a list
 
-Assign pool and access list to an interface: `nat inside source list [list name] pool [pool name] overload`
+Assign pool and access list to an interface: `nat inside source list [list number] pool [pool name] overload`
+
+show nat table: `show ip nat translations`
+* will only appear after a successful ping.
