@@ -1,4 +1,8 @@
 # Nessus
+## Getting Started
+1. Start Nessus: `sudo systemctl start nessusd`
+2. Nvigate to: https://127.0.0.1:8834
+
 ## Create New Scan
 1. Go to Policies > NEW > Advanced Scan
 2. Select Discovery
