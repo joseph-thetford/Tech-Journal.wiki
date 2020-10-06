@@ -2,6 +2,7 @@
 ## Getting Started
 1. Start Nessus: `sudo systemctl start nessusd`
 2. Nvigate to: https://127.0.0.1:8834
+3. Login with student/335Champ!
 
 ## Create New Scan
 1. Go to Policies > NEW > Advanced Scan
