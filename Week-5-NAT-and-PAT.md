@@ -36,3 +36,11 @@ Assign pool and access list to an interface: `nat inside source list [list numbe
 
 show nat table: `show ip nat translations`
 * will only appear after a successful ping.
+
+## Simulation Mode and Protocol Filters
+
+* To start simulation mode, click the "Simulation" button in the bottom right corner.
+    * From here you can see the individual packets travelling across the network.
+* Use the "Play" button on the right to start and stop time.
+* Click on packets, in the main network layout or in the "Event List" on the right to inspect them.
+* Click the "Edit Filters" Button at the bottom of the event list to bring up a list of protocols whose packets can be filtered out of the simulation.
