@@ -17,7 +17,7 @@ DNS Servers Involved in the translation:
 * Open Server Manager
 * _RC_ ad01-joe > DNS Manager
 * Find forward lookup zone for joe.local > _RC_ > New Host
-* Add PTR with desired name and IP address
+* Add A name with desired name and IP address
 * _RC_ Reverse Lookup Zones > New Zone Options
 * Enter Network ID
-*Check "Update associated PTR" box
+* Check "Update associated PTR" box
