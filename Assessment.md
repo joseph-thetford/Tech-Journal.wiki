@@ -112,7 +112,46 @@
 
 ### FW-MGMT
 **LAN-to-MGMT:**
+* default-action drop
+* enable-default-log
+* rule 1
+    * action accept
+    * state
+        * established enable
+* rule 10
+    * action accept
+    * description "allow logs to log01"
+    * destination
+        * address 172.16.200.10
+        * port 514
+    * protocol tcp
+* rule 20
+    * action accept
+    * description "allow LAN ping to log01
+    * destination
+        * address 172.16.200.10
+    * protocol icmp
+* rule 50
+    * action accept
+    * description "DNS initial path"
+    * destination
+        * address 172.16.200.11
+        * port 53
+    * protocol tcp_udp
 
 **MGMT-to-LAN:**
+* default-action drop
+* enable-default-log
+* rule 1
+    * action accept
 
 **Services:**
+* dns
+    * forwarding
+        * allow-from 172.16.200.0/28
+        * allow-from 172.16.150.0/24
+        * domain sec350.local
+            * server 172.16.50.2
+        * listen-address 172.16.150.2
+        * listen-address 172.16.150.3
+        * listen-address 172.16.200.2
