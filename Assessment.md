@@ -97,6 +97,19 @@
     * description " allow WAN access to Web01 HTTP"
 
 **Services:**
+* dns
+    * forwarding
+        * allow-from 172.16.50.0/29
+        * allow-from 172.16.150.0/24
+        * domain sec350.local
+            * server 172.16.50.2
+        * listen-address 172.16.50.2
+        * listen-address 172.16.150.2
+* ssh
+    * listen-address 10.0.17.150
+    * listen-address 10.0.17.140
+    * port 22
+
 ### FW-MGMT
 **LAN-to-MGMT:**
 
