@@ -14,7 +14,9 @@ Allow established traffic from WAN to DMZ
 ## Set up proxy server
 * IP address: 172.16.50.4/29
 * hostname: proxy01-joe
-* See web01 for other settings
+
+See web01 for other settings
+
 * Allow all traffic from proxy through DMZ-to-WAN firewall
 * download squid on proxy
 * add squid service to the local proxy01 firewall
@@ -29,7 +31,8 @@ Allow established traffic from WAN to DMZ
 ## Set up for use of Proxy
 * Set wks01/mgmt01 to use the proxy via chrome settings
 * Create LAN-to-DMZ rule that allows Squid (3128/tcp)
-* You should now be able to browse from wks01
+
+ You should now be able to browse from wks01
 
 ## Lock down LAN-to-WAN firewall
 On LAN-to-WAN:
