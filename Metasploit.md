@@ -5,6 +5,7 @@ Start PostgreSQL: `sudo service postgresql start`
 * Verify: `ss -ant` and ensure port 5432 is listening
 
 Initialize Metasploit PostgreSQL database: `sudo msfdb init`
+* Only needs to be done once
 
 Start Metasploit Console: `msfconsole`
 
