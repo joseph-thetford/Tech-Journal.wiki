@@ -14,6 +14,11 @@ Tools used: scp, unshadow, Jon the Ripper
 4. Show all the results: `sudo john --show mypasswd`
 * Passwords will be shown in the second column
 
+More found here: https://www.openwall.com/john/doc/EXAMPLES.shtml
+
 ## Configuration
 Configuration file for John the Ripper can be found at: /etc/john.conf
 * Wordlist = [path to wordlist file]
+
+
+More found here: https://www.openwall.com/john/doc/CONFIG.shtml
