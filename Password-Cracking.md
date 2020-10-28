@@ -9,7 +9,7 @@ Tools used: scp, unshadow, Jon the Ripper
 * `umask 077`
 * `unshadow [copied passwd file] [copied shadow file] > mypasswd`
 3. Use John the Ripper with the mypasswd file: `sudo john mypasswd`
-* After the first few minutes, John the Ripper will have (hopefully) cracked what passwords it could using its wordlist(s).
+* After the first few minutes, John the Ripper will have (hopefully) cracked what passwords it could using its wordlist.
     * At this point, stop the process.
 4. Show all the results: `sudo john --show mypasswd`
 * Passwords will be shown in the second column
