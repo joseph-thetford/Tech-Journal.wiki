@@ -35,7 +35,7 @@ Skip step two to allow all traffic through the firewall.
 
 **Or**
 
-`delete firewall name DMZ-to-WAN rule 1` if already enabled.
+`delete firewall name DMZ-to-WAN rule 1 state` if already enabled.
 
 ### More useful info
 
