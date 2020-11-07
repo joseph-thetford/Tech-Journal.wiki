@@ -27,3 +27,4 @@ The following is used to execute encoded commands.
 
 ## More
 * Inject curl or wget commands to store even more php scripts onto the web server for use.
+* [Text Encoding](https://www.asciitohex.com/)
