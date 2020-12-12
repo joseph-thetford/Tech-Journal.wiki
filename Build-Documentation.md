@@ -13,17 +13,21 @@
 
 # Cowrie Setup
 
+## Install Cowrie Dependencies
+
+`yum install -y python-virtualenv git gcc`
+
 ## Change The SSH Port
 
 since the honeypot will be accessible via port 22, we want to change the ssh port so that authorized users can still use ssh, just on a different port.
 
 ### Detour: Fix semanage
 
-`yum provides /usr/bin/semanage` to see what is missing
+`yum whatprovides semanage` to see if something is missing
 
-In this case it is policycoreutils-python-utils so I installed that: 
+In this case it is policycoreutils-python-utils so I installed that with: 
 
-`yum install policycoreutils-python-utils`
+`yum install policycoreutils-python`
 
 ### Change the SSH Port
 
@@ -31,7 +35,7 @@ In this case it is policycoreutils-python-utils so I installed that:
 
 2. `sed -i -e 's/^#Port 22/Port 222/g' /etc/ssh/sshd_config`
 
-3. `systemctl restarrt sshd`
+3. `systemctl restart sshd`
 
 ### Allow the new port through the firewall
 
