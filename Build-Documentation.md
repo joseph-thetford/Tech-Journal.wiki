@@ -79,13 +79,27 @@ Deactivate the environment: `deactivate .`
 
 ## Cowrie Server Initial Configuration
 
-Configure cowrie at /home/cowrie/cowrie/etc/cowrie.cfg and change the following:
+Navigate to /home/cowrie/cowrie/etc/ 
 
-hostname = cowriehoneypot-joe 
-interactive_timeout = 3600
-timezone = UTC
+Make a copy of the cowrie.cfg.dist in the same directory called cowrie.cfg: `cp cowrie.cfg.dist cowrie.cfg`
+
+### Configure cowrie from the new cowrie.cfg file to reflect the following:
+
+* hostname = cowrieHONEYPOT-joe
+
+![image](https://user-images.githubusercontent.com/54678845/101994294-66f11e80-3c8f-11eb-8c9f-bb659fd3ea90.png)
 
 For testing purposes, make sure that the hostname in cowrie.cfg can be differentiated as a honeypot. We don't want to accidentally mess something up on the actual system when we thought it was the honeypot.
+    
+Take note of the log_path field just underneath the hostname
+
+* interactive_timeout = 3600
+
+![image](https://user-images.githubusercontent.com/54678845/101994246-f8ac5c00-3c8e-11eb-9257-9ecd65fa835f.png)
+
+* timezone = same timezone as the rest of your network
+
+![image](https://user-images.githubusercontent.com/54678845/101994474-aff5a280-3c90-11eb-8ca9-b58365fd4feb.png)
 
 ## Setting the Port
 
