@@ -1,0 +1,87 @@
+# System Details
+## Honeypot Server:
+* Hostname: web01-joe
+* IP Address: 172.16.50.5
+* Operating System: CentOS 7
+
+## Attacking System:
+* Hostname: btv-joe
+* IP Address:172.16.150.50
+* Operating System: Windows 10
+
+# Cowrie Setup
+
+## Change The SSH Port
+
+since the honeypot will be accessible via port 22, we want to change the ssh port so that authorized users can still use ssh, just on a different port.
+
+### Detour: Fix semanage
+
+`yum provides /usr/bin/semanage` to see what is missing
+
+In this case it is policycoreutils-python-utils so I installed that: 
+
+`yum install policycoreutils-python-utils`
+
+### Change the SSH Port
+
+1. `semanage port -a -t ssh_port_t -p tcp 222`
+
+2. `sed -i -e 's/^#Port 22/Port 222/g' /etc/ssh/sshd_config`
+
+3. `systemctl restarrt sshd`
+
+### Allow the new port through the firewall
+
+1. `firewall-cmd --add-port=222/tcp --permanent`
+
+2. `firewall-cmd --reload`
+
+### Add a user called cowrie
+
+`useradd cowrie`
+
+Don't bother giving it Root privileges. Cowrie cannot be run by Root.
+
+Switch to the cowrie user: `su cowrie`
+
+## Install the Cowrie honeypot in the cowrie home directory
+
+Clone the Cowrie git directory: `git clone http://github.com/cowrie/cowrie`
+
+Create a python environment called 'cowrie-env': `virtualenv --python=python2.7 cowrie-env`
+
+Activate the environment:  `. cowrie-env/bin/activate
+
+Upgrade pip: `pip install --upgrade pip`
+
+Install Cowrie dependencies: `pip install --upgrade -r requirements.txt`
+
+Deactivate the environment: `deacttivate .`
+
+## Cowrie Server Initial Configuration
+
+Configure cowrie at /home/cowrie/cowrie/etc/cowrie.cfg and change the following:
+
+hostname = cowrie-joe
+interactive_timeout = 3600
+timezone = UTC
+
+You may notice that you can change the listen_endpoints field to change the port that the honeypot is on but another way to do this is to port forward from port 22/tcp to port 222/tcp which cowrie runs on by default.
+
+`firewall-cmd --add-forward-port=port=22:proto=tcp:toport=222 --permanent`
+
+`firewall-cmd --reload`
+
+## Start Cowrie
+
+`bin/cowrie start`
+* This can only be done by the cowrie user by default
+* Cowrie cannot be started as Root
+
+Check that the service is running as a sudo user: `ss -lntp | grep twistd`
+
+
+
+
+
