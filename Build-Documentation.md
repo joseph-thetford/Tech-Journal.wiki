@@ -1,7 +1,7 @@
 # System Details
 ## Honeypot Server:
-* Hostname: web01-joe
-* IP Address: 172.16.50.5
+* Hostname: cowrie01-joe
+* IP Address: 172.16.50.6
 * Operating System: CentOS 7
 
 ## Attacking System:
@@ -63,9 +63,13 @@ Deactivate the environment: `deacttivate .`
 
 Configure cowrie at /home/cowrie/cowrie/etc/cowrie.cfg and change the following:
 
-hostname = cowrie-joe
+hostname = cowriehoneypot-joe 
 interactive_timeout = 3600
 timezone = UTC
+
+For testing purposes, make sure that the hostname in cowrie.cfg can be differentiated as a honeypot. We don't want to accidentally mess something up on the actual system when we thought it was the honeypot.
+
+## Setting the Port
 
 You may notice that you can change the listen_endpoints field to change the port that the honeypot is on but another way to do this is to port forward from port 22/tcp to port 222/tcp which cowrie runs on by default.
 
@@ -81,7 +85,12 @@ You may notice that you can change the listen_endpoints field to change the port
 
 Check that the service is running as a sudo user: `ss -lntp | grep twistd`
 
+# Quick Cowrie Test
 
+## Allow for SSH
 
+Make sure ssh is allowed through the LAN-to-DMZ firewall.
 
+Ssh into cowrie01 from btv01
 
+# Logging Cowrie
