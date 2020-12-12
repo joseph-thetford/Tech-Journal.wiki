@@ -55,15 +55,27 @@ Switch to the cowrie user: `su cowrie`
 
 Clone the Cowrie git directory: `git clone http://github.com/cowrie/cowrie`
 
+Navigate to the new cowrie directory (/home/cowrie/cowrie/)
+
+### Change Requirements.txt
+
+Make a backup just in case: `cp requirements.txt requirements.txt.bak`
+
+Edit requirements.txt so that they don't have a version number.
+
+![image](https://user-images.githubusercontent.com/54678845/101993946-82a6f580-3c8c-11eb-96fb-28709d002d50.png)
+
 Create a python environment called 'cowrie-env': `virtualenv --python=python2.7 cowrie-env`
 
 Activate the environment:  `. cowrie-env/bin/activate
 
+![image](https://user-images.githubusercontent.com/54678845/101994019-0a8cff80-3c8d-11eb-9f83-fc85fc895666.png)
+
 Upgrade pip: `pip install --upgrade pip`
 
-Install Cowrie dependencies: `pip install --upgrade -r requirements.txt`
+Install Cowrie Python library requirements: `pip install --upgrade -r requirements.txt`
 
-Deactivate the environment: `deacttivate .`
+Deactivate the environment: `deactivate .`
 
 ## Cowrie Server Initial Configuration
 
@@ -97,6 +109,6 @@ Check that the service is running as a sudo user: `ss -lntp | grep twistd`
 
 Make sure ssh is allowed through the LAN-to-DMZ firewall.
 
-Ssh into cowrie01 from btv01
+"Ssh" into the cowrie system from btv01
 
 # Logging Cowrie
