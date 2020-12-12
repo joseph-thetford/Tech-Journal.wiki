@@ -1,12 +1,14 @@
 # System Details
 ## Honeypot Server:
 * Hostname: cowrie01-joe
-* IP Address: 172.16.50.6
+* IP Address: 172.16.50.6/29
+* Gateway address: 172.16.50.2
 * Operating System: CentOS 7
 
-## Attacking System:
+## "Attacking" System:
 * Hostname: btv-joe
 * IP Address:172.16.150.50
+* Gateway address: 172.16.150.2
 * Operating System: Windows 10
 
 # Cowrie Setup
