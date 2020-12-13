@@ -192,4 +192,4 @@ LAN-to-MGMT:
 
 MGMT-to-LAN:
 
-![image](https://user-images.githubusercontent.com/54678845/102003095-ef43e380-3cd0-11eb-9737-2a53021530a7.png)
+![image](https://user-images.githubusercontent.com/54678845/102003249-ea802f00-3cd2-11eb-80d5-6396e719b61f.png)
