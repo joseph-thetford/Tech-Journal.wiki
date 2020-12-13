@@ -60,4 +60,5 @@ Requirement not met
 ![image](https://user-images.githubusercontent.com/54678845/102018445-454d7100-3d3b-11eb-9b43-34cbb99f793b.png)
 
 
-# 
+# There is an integrated SIEM, ideally not Splunk
+This requirement was not met.
