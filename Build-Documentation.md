@@ -11,6 +11,11 @@
 * Gateway address: 172.16.150.2
 * Operating System: Windows 10
 
+## Logging System:
+* Hostname syslog01-joe
+* IP Address:172.16.200.10
+* Gateway Address: 172.16.200.2
+
 # Cowrie Setup
 
 ## Install Cowrie Dependencies
@@ -150,8 +155,41 @@ Add a new token named cowrie
 
 Note the Token Value field.
 
-Back on the cowrie system configure the [splunk] section of the cowrie.cfg file to reflect the following:
+Back on the cowrie system configure the [output_splunk] section of the cowrie.cfg file to reflect the following:
 
-![image](https://user-images.githubusercontent.com/54678845/102002282-efd87c00-3cc8-11eb-8613-c5e93463718b.png)
+!![image](https://user-images.githubusercontent.com/54678845/102002347-a5a3ca80-3cc9-11eb-8f22-3cc35a1232d3.png)
 
 But use the token value noted earlier for the token value here.
+
+# End of the Line
+This is unfortunately where I was unable to get the syslog to receive the logs. One of the methods I tried made me have to start over from scratch, giving me little time to do much more.
+
+# Relevant Firewall Configurations
+
+## Edge01:
+DMZ-to-LAN:
+
+![image](https://user-images.githubusercontent.com/54678845/102003112-22867280-3cd1-11eb-8b65-f1ce9ef4364e.png)
+
+![image](https://user-images.githubusercontent.com/54678845/102003186-f91a1680-3cd1-11eb-9c68-df2b33fb643e.png)
+
+LAN-to-DMZ:
+
+![image](https://user-images.githubusercontent.com/54678845/102003200-21097a00-3cd2-11eb-8307-06892485e48b.png)
+
+![image](https://user-images.githubusercontent.com/54678845/102003214-4c8c6480-3cd2-11eb-8a16-96bcc5fcbbdd.png)
+
+![image](https://user-images.githubusercontent.com/54678845/102003220-629a2500-3cd2-11eb-9ad4-7151277d97fb.png)
+
+## fw-mgmt: 
+LAN-to-MGMT:
+
+![image](https://user-images.githubusercontent.com/54678845/102003036-7a70a980-3cd0-11eb-9db5-bed4f93442e5.png)
+
+![image](https://user-images.githubusercontent.com/54678845/102003052-98d6a500-3cd0-11eb-8baa-382ad3fa7a9b.png)
+
+![image](https://user-images.githubusercontent.com/54678845/102003056-b3108300-3cd0-11eb-8f23-25dc0e6dfb3c.png)
+
+MGMT-to-LAN:
+
+![image](https://user-images.githubusercontent.com/54678845/102003095-ef43e380-3cd0-11eb-9737-2a53021530a7.png)
