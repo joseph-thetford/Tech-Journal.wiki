@@ -164,9 +164,11 @@ But use the token value noted earlier for the token value here.
 # End of the Line
 This is unfortunately where I was unable to get the syslog to receive the logs. One of the methods I tried made me have to start over from scratch, giving me little time to do much more.
 
+***
+
 # Relevant Firewall Configurations
 
-## Edge01:
+## EDGE01:
 DMZ-to-LAN:
 
 ![image](https://user-images.githubusercontent.com/54678845/102003112-22867280-3cd1-11eb-8b65-f1ce9ef4364e.png)
@@ -181,7 +183,7 @@ LAN-to-DMZ:
 
 ![image](https://user-images.githubusercontent.com/54678845/102003220-629a2500-3cd2-11eb-9ad4-7151277d97fb.png)
 
-## fw-mgmt: 
+## FW-MGMT: 
 LAN-to-MGMT:
 
 ![image](https://user-images.githubusercontent.com/54678845/102003036-7a70a980-3cd0-11eb-9db5-bed4f93442e5.png)
@@ -193,3 +195,25 @@ LAN-to-MGMT:
 MGMT-to-LAN:
 
 ![image](https://user-images.githubusercontent.com/54678845/102003249-ea802f00-3cd2-11eb-80d5-6396e719b61f.png)
+
+## COWRIE SYSTEM
+
+![image](https://user-images.githubusercontent.com/54678845/102022574-c74a9380-3d55-11eb-8bae-11fd9d2c89d0.png)
+
+## SYSLOG SYSTEM
+
+![image](https://user-images.githubusercontent.com/54678845/102022635-21e3ef80-3d56-11eb-9b96-80f8d53e2db3.png)
+
+# Sources
+
+https://cowrie.readthedocs.io/en/latest/INSTALL.html#step-1-install-dependencies
+
+https://cowrie.readthedocs.io/en/latest/splunk/README.html 
+
+https://medium.com/@mt46/how-to-setup-a-ssh-honeypot-server-f16dee29dcef 
+
+https://www.tecmint.com/fix-semanage-command-not-found-in-centos-rhel/ 
+
+https://blog.tinned-software.net/change-ssh-port-in-centos-with-selinux/ 
+
+https://leifdreizler.com/2016/Installing-Cowrie/ (https://web.archive.org/web/20200926210410/https://leifdreizler.com/2016/Installing-Cowrie/)
