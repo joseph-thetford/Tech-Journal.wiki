@@ -6,7 +6,7 @@ The project uses the edge01 firewalls between DMZ and LAN as well as fw-mgmt
 # Firewalls are default deny with only critical communications being allowed zone to zone
 ## EDGE01:
 ### DMZ-to-LAN:
-![image](https://user-images.githubusercontent.com/54678845/102003112-22867280-3cd1-11eb-8b65-f1ce9ef4364e.png)
+![image](https://user-images.githubusercontent.com/54678845/102022740-bfd7ba00-3d56-11eb-872c-1cab0ec78dbb.png)
 ![image](https://user-images.githubusercontent.com/54678845/102003186-f91a1680-3cd1-11eb-9c68-df2b33fb643e.png)
 
 ### LAN-to-DMZ:
