@@ -15,11 +15,15 @@
 
 ## Install Cowrie Dependencies
 
-`yum install -y python-virtualenv git gcc`
+`yum install epel-release`
+
+`yum install -y python-virtualenv gcc libffi-devel python-devel openssl-devel git python-pip pycrypto`
+
+`pip install configparser pyOpenSSL tftpy twisted==15.2.0 `
 
 ## Change The SSH Port
 
-since the honeypot will be accessible via port 22, we want to change the ssh port so that authorized users can still use ssh, just on a different port.
+since the honeypot will be accessible via port 22, we want to change the ssh port to 222 so that authorized users can still use ssh, just on a different port.
 
 ### Detour: Fix semanage
 
@@ -57,15 +61,7 @@ Clone the Cowrie git directory: `git clone http://github.com/cowrie/cowrie`
 
 Navigate to the new cowrie directory (/home/cowrie/cowrie/)
 
-### Change Requirements.txt
-
-Make a backup just in case: `cp requirements.txt requirements.txt.bak`
-
-Edit requirements.txt so that they don't have a version number.
-
-![image](https://user-images.githubusercontent.com/54678845/101993946-82a6f580-3c8c-11eb-96fb-28709d002d50.png)
-
-Create a python environment called 'cowrie-env': `virtualenv --python=python2.7 cowrie-env`
+Create a python environment called cowrie-env: `virtualenv --python=python3 cowrie-env`
 
 Activate the environment:  `. cowrie-env/bin/activate
 
@@ -91,7 +87,7 @@ Make a copy of the cowrie.cfg.dist in the same directory called cowrie.cfg: `cp 
 
 For testing purposes, make sure that the hostname in cowrie.cfg can be differentiated as a honeypot. We don't want to accidentally mess something up on the actual system when we thought it was the honeypot.
     
-Take note of the log_path field just underneath the hostname
+Take note of the log_path variable just underneath the hostname
 
 * interactive_timeout = 3600
 
@@ -103,19 +99,31 @@ Take note of the log_path field just underneath the hostname
 
 ## Setting the Port
 
-You may notice that you can change the listen_endpoints field to change the port that the honeypot is on but another way to do this is to port forward from port 22/tcp to port 222/tcp which cowrie runs on by default.
+You may notice that you can change the listen_endpoints value to change the port that the honeypot is listening on but another way to do this is to port forward from port 22/tcp to port 222/tcp which cowrie runs on by default.
 
-`firewall-cmd --add-forward-port=port=22:proto=tcp:toport=222 --permanent`
+`firewall-cmd --add-forward-port=port=22:proto=tcp:toport=2222 --permanent`
 
 `firewall-cmd --reload`
 
+![image](https://user-images.githubusercontent.com/54678845/101996266-dcb0b680-3c9e-11eb-9cf7-47a7678dce36.png)
+
 ## Start Cowrie
 
-`bin/cowrie start`
-* This can only be done by the cowrie user by default
+From the cloned cowrie directory: `bin/cowrie start`
+* Only the cowrie user can start cowrie by defaultexit
 * Cowrie cannot be started as Root
 
-Check that the service is running as a sudo user: `ss -lntp | grep twistd`
+Check that the service is running with: `ss -lntp | grep twistd` and `bin/cowrie status`
+
+## Create basic filesystem
+
+Stop cowrie: `bin/cowrie stop`
+
+Delete existing empty filesystem: `rm share/cowrie/fs.pickle`
+
+Create a new slightly more robust filesystem: `bin/createfs -l honeyfs -o share/cowrie/fs.pickle -v`
+
+Start Cowrie: `bin/cowrie start`
 
 # Quick Cowrie Test
 
@@ -124,5 +132,26 @@ Check that the service is running as a sudo user: `ss -lntp | grep twistd`
 Make sure ssh is allowed through the LAN-to-DMZ firewall.
 
 "Ssh" into the cowrie system from btv01
+* make sure that you delete any known_host entries that would have been created by connecting to the system previously.
+
+![image](https://user-images.githubusercontent.com/54678845/102001431-34abe500-3cc0-11eb-9d94-f26c60ab74ef.png)
 
 # Logging Cowrie
+
+Navigate to the Splunk webUI on srv01
+
+Go to Settings > Data Inputs > HTTP Event Collector
+
+Add a new token named cowrie
+* Assign it a _json source type
+* Give it a new index called cowrie
+
+![image](https://user-images.githubusercontent.com/54678845/102002234-72147080-3cc8-11eb-9da5-f6d2aecec3ea.png)
+
+Note the Token Value field.
+
+Back on the cowrie system configure the [splunk] section of the cowrie.cfg file to reflect the following:
+
+![image](https://user-images.githubusercontent.com/54678845/102002282-efd87c00-3cc8-11eb-8613-c5e93463718b.png)
+
+But use the token value noted earlier for the token value here.
