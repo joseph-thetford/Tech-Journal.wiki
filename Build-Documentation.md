@@ -171,7 +171,7 @@ This is unfortunately where I was unable to get the syslog to receive the logs. 
 ## EDGE01:
 DMZ-to-LAN:
 
-![image](https://user-images.githubusercontent.com/54678845/102003112-22867280-3cd1-11eb-8b65-f1ce9ef4364e.png)
+![image](https://user-images.githubusercontent.com/54678845/102022740-bfd7ba00-3d56-11eb-872c-1cab0ec78dbb.png)
 
 ![image](https://user-images.githubusercontent.com/54678845/102003186-f91a1680-3cd1-11eb-9c68-df2b33fb643e.png)
 
