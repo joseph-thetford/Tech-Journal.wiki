@@ -33,3 +33,12 @@
 * Test 4:
     * Criteria: Redundant Gateways
     * Input: Disconnect vyos1 network interfaces and repeat tests 1-3
+***
+## [Config Files](https://github.com/joseph-thetford/Tech-Journal/tree/master/SEC440/project-1-configs)
+Includes:
+* Web01:
+    * sshd_config file
+    * pam/sshd file
+* Vyos 1 & 2:
+    * configuration files
+    * configuration commands files
