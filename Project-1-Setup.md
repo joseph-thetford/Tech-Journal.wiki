@@ -21,20 +21,15 @@
 
 # Test Plan
 * Test 1:
-    * Criteria: From WAN, using arp, determine the real firewall host behind your virtual IP
-    * Input: `arp -a`
+    * Criteria: http port forwarding via virtual IP
+    * Input: `curl 10.0.17.82`
 * Test 2:
-    * Criteria: From xubuntu-lan, determine active firewall using tracepath 10.0.17.2
-        * tracepath from xubuntu-lan should show the first hop as the redundant firewall
-        * xubuntu-lan should still be able to route to the internet
-    * Input: `tracepath 10.0.17.2`
+    * ssh port forwarding via virtual IP
+        * SSH protected by MFA
+    * Input: `ssh 10.0.17.82` Enter password and verification key
 * Test 3:
-    * Criteria: Active WAN and LAN firewalls should be either vyos 1 or 2.
-    * Input:
-* Test 4: 
-    * Criteria: Kill the active firewall (it should be vyos1 or vyos2 for the active WAN/LAN connections)
-    * Input: Shut down vyos network interfaces and curl and ssh web01
-* Test 5:
-    * Criteria: Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls
-        * Multi-Factor Authentication for ssh
-    * Input: `curl 10.0.17.82` and `ssh 10.0.17.82`
+    * Criteria: Ensure traffic is traveling to the proper gateway
+    * Input: `arp -a`
+* Test 4:
+    * Criteria: Redundant Gateways
+    * Input: Disconnect vyos1 network interfaces and repeat tests 1-3
