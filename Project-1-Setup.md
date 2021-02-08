@@ -32,8 +32,8 @@
     * Criteria: Active WAN and LAN firewalls should be either vyos 1 or 2.
     * Input:
 * Test 4: 
-    * Criteria: Kill the active firewall (it should be vyos1 or vyos2 for the active WAN/LAN connections
-    * Input: Shut down vyos network interfaces and ping virtual IP 10.0.17.82
+    * Criteria: Kill the active firewall (it should be vyos1 or vyos2 for the active WAN/LAN connections)
+    * Input: Shut down vyos network interfaces and curl and ssh web01
 * Test 5:
     * Criteria: Port forwarding should work from WAN to a virtual IP that fronts a team of vyos firewalls
         * Multi-Factor Authentication for ssh
