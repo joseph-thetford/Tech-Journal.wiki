@@ -29,7 +29,7 @@
     * Input: `ssh 10.0.17.82` Enter password and verification key
 * Test 3:
     * Criteria: Ensure traffic is traveling to the proper gateway
-    * Input: `arp -a`
+    * Input: `tracepath 10.0.17.2` / `arp -a`
 * Test 4:
     * Criteria: Redundant Gateways
     * Input: Disconnect vyos1 network interfaces and repeat tests 1-3
