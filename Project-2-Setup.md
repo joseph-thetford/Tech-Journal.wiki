@@ -34,3 +34,4 @@ Repeat step 1
 Repeat step 1
 
 # [Config Files](https://github.com/joseph-thetford/Tech-Journal/tree/master/SEC440/project-2-configs)
+The only changes to VyOS 1/2 were accepting all traffic through the OPT-to-LAN and LAN-to-OPT firewalls and changing the nat destination rule for http to have an address translation of 10.0.6.39.
