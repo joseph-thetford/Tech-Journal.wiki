@@ -33,4 +33,4 @@ Repeat step 1
 
 Repeat step 1
 
-# [Config Files]()
+# [Config Files](https://github.com/joseph-thetford/Tech-Journal/tree/master/SEC440/project-2-configs)
