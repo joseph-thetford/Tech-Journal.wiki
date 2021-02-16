@@ -23,7 +23,7 @@ Requirement: Prove Redundancy
 
 Repeat step 1
 
-3. Disconnect Primary haproxy server via vyos
+3. Disconnect Primary haproxy server via vsphere
     * `ip a` from each haproxy server to see which is primary
 
 Repeat step 1
