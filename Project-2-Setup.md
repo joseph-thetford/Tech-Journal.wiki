@@ -1,4 +1,5 @@
 # Network Layout
+![image](https://user-images.githubusercontent.com/54678845/108016158-e7a9ff00-6fdf-11eb-9f9f-eaa7d3e1c4ea.png)
 
 # New/Altered Host addresses
 * web01 (altered)
