@@ -11,7 +11,7 @@ Collaborators: Liam Kelly and Joe Thetford
 ## Usage:
 To encrypt a directory with a given key: `python3 ransom.py [public key file] [directory]`
     
-To backup directory:
+To back up directory:
     
 [Demo]()
 
