@@ -13,3 +13,10 @@ Partnered with Liam Kelly
     * found modules within the cryptography package that will work for symmetric and asymmetric encryption
 * Decided to use remote backup as a mitigation measure
     * Decided to use rsync for backup
+
+## 2/23
+* Completed the encryption part of the ransomware
+    * Code is able to encrypt the entirety of a directory
+* Began working on the decryption code but to little success
+
+## 2/25
