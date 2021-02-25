@@ -12,6 +12,8 @@ Collaborators: Liam Kelly and Joe Thetford
 To encrypt a directory with a given key: `python3 ransom.py [public key file] [directory]`
     
 To back up directory:
+
+To restore directory: 
     
 [Demo]()
 
