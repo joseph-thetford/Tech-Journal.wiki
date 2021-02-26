@@ -9,11 +9,17 @@ Collaborators: Liam Kelly and Joe Thetford
 * Python 3
 * RSync
 ## Usage:
-To encrypt a directory with a given key: `python3 ransom.py [public key file] [directory]`
-    
-To back up directory (from Xubuntu-lan): `rsync -av --delete -e ssh [directory] champuser@10.0.5.101:/home/champuser/backuptest`
+To encrypt a directory with a given key: 
 
-To restore directory (from web02): `rsync -av --delete -e ssh [backup directory] champuser@10.0.5.101:[path to original directory]`
+`python3 ransom.py [public key file] [directory]`
+    
+To back up directory (from Xubuntu-lan): 
+
+`rsync -av --delete -e ssh [directory] champuser@10.0.5.101:/home/champuser/backuptest`
+
+To restore directory (from web02): 
+
+`rsync -av --delete -e ssh [backup directory] champuser@10.0.5.101:[path to original directory]`
     
 [Demo]()
 
