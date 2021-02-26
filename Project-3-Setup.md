@@ -3,7 +3,7 @@ Collaborators: Liam Kelly and Joe Thetford
 
 ## Hosts:
 * Xubuntu-lan: Target
-* Web01: Backup server
+* Web02: Backup server
 
 ## Software Used:
 * Python 3
@@ -11,9 +11,9 @@ Collaborators: Liam Kelly and Joe Thetford
 ## Usage:
 To encrypt a directory with a given key: `python3 ransom.py [public key file] [directory]`
     
-To back up directory:
+To back up directory (from Xubuntu-lan): `rsync -av --delete -e ssh [directory] champuser@10.0.5.101:/home/champuser/backuptest`
 
-To restore directory: 
+To restore directory (from web02): `rsync -av --delete -e ssh [backup directory] champuser@10.0.5.101:[path to original directory]`
     
 [Demo]()
 
