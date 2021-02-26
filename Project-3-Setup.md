@@ -14,6 +14,7 @@ To encrypt a directory with a given key:
 `python3 ransom.py [public key file] [directory]`
 
 ## Backups:
+### Manual:
 To back up directory (from Xubuntu-lan): 
 
 `rsync -av --delete -e ssh [directory] champuser@10.0.5.101:/home/champuser/backuptest`
@@ -21,6 +22,19 @@ To back up directory (from Xubuntu-lan):
 To restore directory (from web02): 
 
 `rsync -av --delete -e ssh [backup directory] champuser@10.0.5.101:[path to original directory]`
+
+### Automated Setup:
+1. Create ssh keypair on xubuntu-lan: `ssh-keygen -t rsa -C "rsync"`
+    * Give no password
+2. Copy the public key to web02: `ssh-copy-id -i [public key] champuser@10.0.5.101`
+3. Change ssh port on web02 `sudo nano /etc/ssh/sshd_config` and restart sshd `sudo systemctl restart sshd`
+4. Open new ssh port on web02: `sudo firewall-cmd --add-port=42424/tcp --permanent` and `sudo firewall-cmd --reload`
+5. On xubuntu-lan edit the crontab as champuser `crontab -e` and enter the following:
+![image](https://user-images.githubusercontent.com/54678845/109240817-2c832200-77a6-11eb-813c-66ebddac0396.png)
+6. On Web02 as root edit the crontab: `crontab -e` and enter the following:
+![image](https://user-images.githubusercontent.com/54678845/109240591-bbdc0580-77a5-11eb-9f7e-31bbb843bff8.png)
+
+This will automatically back up the directory. Between the backups ssh will be locked down on web02. Ideally backuptest 1 and 2 would be on two different servers but for testing purposes they are both on web02. The automated backups have a twelve hour discrepancy in case a ransomware attack takes place before one of the designated backup times.
 
 ***
 [Demo]()
