@@ -45,7 +45,7 @@ This will automatically back up the directory. Between the backups ssh will be l
 6. Verify that the files have been restored on xubuntu-lan:/home/champuser/Desktop/test/
 
 ***
-[Demo]()
+[Demo](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=36195e69-c821-452d-bf1f-acde01082462)
 
 [Proof of Concept](https://github.com/joseph-thetford/SEC440-Project3)
 ***
