@@ -37,7 +37,7 @@ To restore directory (from web02):
 This will automatically back up the directory. Between the backups ssh will be locked down on web02. Ideally backuptest 1 and 2 would be on two different servers but for testing purposes they are both on web02. The automated backups have a twelve hour discrepancy in case a ransomware attack takes place before one of the designated backup times.
 ***
 ## Test
-1. Ensure that the files in the test and backuptest directories hold different contents
+1. Verify that the files in the test and backuptest directories hold different contents
 2. Back up the test/ directory to backuptest: (From xubuntu-lan:/home/champuser/Desktop/): `rsync -av --delete -e 'ssh -p 42424' test/ champuser@10.0.5.101:/home/champuser/backuptest1`
 3. Encrypt the contents of the test directory: (From xubuntu-lan:/home/champuser/Desktop/): `python3 SEC440-Project3/ransom.py public.pem test/
 4. Verify that the contents of the test/ directory have been encrypted.
