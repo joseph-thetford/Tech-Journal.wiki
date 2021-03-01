@@ -38,11 +38,11 @@ This will automatically back up the directory. Between the backups ssh will be l
 ***
 ## Test
 1. Verify that the files in the test and backuptest directories hold different contents
-2. Back up the test/ directory to backuptest: (From xubuntu-lan:/home/champuser/Desktop/): `rsync -av --delete -e 'ssh -p 42424' test/ champuser@10.0.5.101:/home/champuser/backuptest1`
+2. Back up the test/ directory to backuptest: (From xubuntu-lan:/home/champuser/Desktop/): `rsync -av --delete -e 'ssh -p 42424' test/ champuser@10.0.5.101:/home/champuser/backuptest1/`
 3. Encrypt the contents of the test directory: (From xubuntu-lan:/home/champuser/Desktop/): `python3 SEC440-Project3/ransom.py public.pem test/
 4. Verify that the contents of the test/ directory have been encrypted.
-5. Restore the files from the backup: (From web02:/home/champuser): `rsync -av --delete -e 'ssh -p 42424' backuptest1 champuser@10.0.5.101:/home/champuser/Desktop/test`
-6. Verify that the files have been restored on xubuntu-lan:/home/champuser/Desktop/test
+5. Restore the files from the backup: (From web02:/home/champuser): `rsync -av --delete -e 'ssh -p 42424' backuptest1 champuser@10.0.5.101:/home/champuser/Desktop/test/`
+6. Verify that the files have been restored on xubuntu-lan:/home/champuser/Desktop/test/
 
 ***
 [Demo]()
