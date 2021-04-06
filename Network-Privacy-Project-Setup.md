@@ -6,7 +6,7 @@
 Any normal traffic can be sniffed for data before it reaches its destination. This is mitigated by TLS, hiding the body of the data, but the source and destination IP address as well as the destination port are still very much visible. This is further mitigated by a Virtual Private Network that offers an encrypted virtual tunnel. However, if that VPN is ever compromised, your data is on display to the malicious actor as it would be crossing their own network. In addition, the VPN may have logged traffic that is now potentially accessible by the malicious actor.
 ### How does it work?
 In this test scenrio, Tor will be running on the Ubuntu-lan system and connecting to the world wide web via Tor.
-![image](https://user-images.githubusercontent.com/54678845/113639366-ffe4e480-9646-11eb-9c60-b5665618e872.png)
+![image](https://user-images.githubusercontent.com/54678845/113649847-30377d80-965d-11eb-8dcc-cd831e524169.png)
 Ubuntu-lan holds three separate symmetric keys that each correspond with one held by a tor proxy server. Before sending the packet, it will be encrypted by each of the keys in the reverse order of the path of proxies they correspond with that are taken to the final destination. As they cross each proxy server the layers of encryption are decrypted (peeled away like an onion). 
 * As the packet travels from the source to the first proxy node, the only information that can be sniffed from it is the source IP address and the first node's IP address. 
 * As the peeling packet travels from node to node, the only information able to be sniffed are the IP addresses of those proxy nodes.
@@ -14,22 +14,18 @@ Ubuntu-lan holds three separate symmetric keys that each correspond with one hel
 
 For the response packet, the process is reversed. Nodes three, two, and one encrypt the packet as it crosses them in that order. When the thrice encrypted response packet arrives back at Ubuntu-lan, it has all three symmetric keys required to decrypt its contents.
 ### What's the catch
-* One of the The big detractors from Tor is how incredibly slow it is. This is not a solution for everyday use. It should be used when anonymity is paramount.
+* One of the the big detractors from Tor is how incredibly slow it is. This is not a solution for everyday use. It should be used when anonymity is paramount.
 * Tor only works with TCP packets. No UDP or ICMP packets will travel over Tor.
 * Many services block connections that they detect are using Tor or require Captcha verification.
 ## Objectives:
 * Research and implement the Tor service on the Ubuntu-lan system.
-* Test its use on the world wide web using https://api.ipify.org and a the MGMT system on the local network running Wireshark.
+* Test its use on the world wide web using https://api.ipify.org
 * Implement Tor for use with the Firefox browser.
 ## Build Procedures
 ### Systems:
 Ubuntu-lan:
 * IP address: 10.0.5.6/24
 * Software: Tor
-
-MGMT1:
-* IP address: 10.0.5.5/24
-* Software: Wireshark
 
 VyOS:
 * IP addresses:
@@ -63,7 +59,7 @@ If Tor is working correctly a different IP Address should be returned from the s
 ### Configure browser to use Tor:
 * Open browser and go to network settings and set the following proxy settings:
 ![image](https://user-images.githubusercontent.com/54678845/113642725-8224d700-964e-11eb-84fe-c55aaa6901e1.png)
-* You can then simply google "What is my IP address". You should get the same address that you reveive from the torsocks wget command.
+* You can then go to api.ipify.org. You should get the same address that you received from the most recent torsocks wget command.
 ## References:
 * https://2019.www.torproject.org/about/overview.html.en
 * https://2019.www.torproject.org/docs/faq.html.en
