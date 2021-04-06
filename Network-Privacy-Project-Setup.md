@@ -65,5 +65,6 @@ If Tor is working correctly a different IP Address should be returned from the s
 ![image](https://user-images.githubusercontent.com/54678845/113642725-8224d700-964e-11eb-84fe-c55aaa6901e1.png)
 * You can then simply google "What is my IP address". You should get the same address that you reveive from the torsocks wget command.
 ## References:
+* https://2019.www.torproject.org/about/overview.html.en
 * https://2019.www.torproject.org/docs/faq.html.en
-* 
+* https://ubuntuhandbook.org/index.php/2021/01/install-tor-tor-browser-ubuntu-20-10-20-04/
