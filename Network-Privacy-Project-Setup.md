@@ -59,4 +59,4 @@ If Tor is working correctly a different IP Address should be returned from the s
 ### Configure browser to use Tor:
 * Open browser and go to network settings and set the following proxy settings:
 ![image](https://user-images.githubusercontent.com/54678845/113642725-8224d700-964e-11eb-84fe-c55aaa6901e1.png)
-
+* You can then simply google "What is my IP address". You should get the same address that you reveive from the torsocks wget command.
