@@ -6,7 +6,7 @@
 Any normal traffic can be sniffed for data before it reaches its destination. This is mitigated by TLS, hiding the body of the data, but the source and destination IP address as well as the destination port are still very much visible. This is further mitigated by a Virtual Private Network that offers an encrypted virtual tunnel. However, if that VPN is ever compromised, your data is on display to the malicious actor as it would be crossing their own network. In addition, the VPN may have logged traffic that is now potentially accessible by the malicious actor.
 ### How does it work?
 In this test scenrio, Tor will be running on the Ubuntu-lan system and connecting to the world wide web via Tor.
-![image](https://user-images.githubusercontent.com/54678845/113649847-30377d80-965d-11eb-8dcc-cd831e524169.png)
+![image](https://user-images.githubusercontent.com/54678845/113723756-ab318000-96bf-11eb-8a58-59b7a2e0c939.png)
 Ubuntu-lan holds three separate symmetric keys that each correspond with one held by a tor server. Before sending the packet, it will be encrypted by each of the keys in the reverse order of the path of nodes they correspond with that are taken to the final destination. As they cross each tor node the layers of encryption are decrypted (peeled away like an onion). 
 * As the packet travels from the source to the first node, the only information that can be sniffed from it is the source IP address and the first node's IP address. 
 * As the peeling packet travels from node to node, the only information able to be sniffed are the IP addresses of those nodes.
