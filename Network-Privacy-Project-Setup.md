@@ -60,6 +60,7 @@ If Tor is working correctly a different IP Address should be returned from the s
 * Open browser and go to network settings and set the following proxy settings:
 ![image](https://user-images.githubusercontent.com/54678845/113642725-8224d700-964e-11eb-84fe-c55aaa6901e1.png)
 * You can then go to api.ipify.org. You should get the same address that you received from the most recent torsocks wget command.
+## [Demo](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2b8558bb-335f-4729-8fef-ad020022cf98)
 ## References:
 * https://2019.www.torproject.org/about/overview.html.en
 * https://2019.www.torproject.org/docs/faq.html.en
