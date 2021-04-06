@@ -14,9 +14,13 @@ Ubuntu-lan holds three separate symmetric keys that each correspond with one hel
 
 For the response packet, the process is reversed. Nodes three, two, and one encrypt the packet as it crosses them in that order. When the thrice encrypted response packet arrives back at Ubuntu-lan, it has all three symmetric keys required to decrypt its contents.
 ### What's the catch
-The big detractor from Tor is how incredibly slow it is. This is not a solution for everyday use. It should be used when anonymity is paramount.
+* One of the The big detractors from Tor is how incredibly slow it is. This is not a solution for everyday use. It should be used when anonymity is paramount.
+* Tor only works with TCP packets. No UDP or ICMP packets will travel over Tor.
+* Many services block connections that they detect are using Tor or require Captcha verification.
 ## Objectives:
-
+* Research and implement the Tor service on the Ubuntu-lan system.
+* Test its use on the world wide web using https://api.ipify.org and a the MGMT system on the local network running Wireshark.
+* Implement Tor for use with the Firefox browser.
 ## Build Procedures
 ### Systems:
 Ubuntu-lan:
@@ -60,3 +64,6 @@ If Tor is working correctly a different IP Address should be returned from the s
 * Open browser and go to network settings and set the following proxy settings:
 ![image](https://user-images.githubusercontent.com/54678845/113642725-8224d700-964e-11eb-84fe-c55aaa6901e1.png)
 * You can then simply google "What is my IP address". You should get the same address that you reveive from the torsocks wget command.
+## References:
+* https://2019.www.torproject.org/docs/faq.html.en
+* 
