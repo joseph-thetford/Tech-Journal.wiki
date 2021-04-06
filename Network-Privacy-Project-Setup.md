@@ -7,12 +7,14 @@ Any normal traffic can be sniffed for data before it reaches its destination. Th
 ### How does it work?
 In this test scenrio, Tor will be running on the Ubuntu-lan system and connecting to the world wide web via Tor.
 ![image](https://user-images.githubusercontent.com/54678845/113649847-30377d80-965d-11eb-8dcc-cd831e524169.png)
-Ubuntu-lan holds three separate symmetric keys that each correspond with one held by a tor proxy server. Before sending the packet, it will be encrypted by each of the keys in the reverse order of the path of proxies they correspond with that are taken to the final destination. As they cross each proxy server the layers of encryption are decrypted (peeled away like an onion). 
-* As the packet travels from the source to the first proxy node, the only information that can be sniffed from it is the source IP address and the first node's IP address. 
-* As the peeling packet travels from node to node, the only information able to be sniffed are the IP addresses of those proxy nodes.
-* When the peeled packet travels from the last proxy to the destination, the only information  able to be sniffed is the IP of the last node and the IP and destination port of the destination server.
+Ubuntu-lan holds three separate symmetric keys that each correspond with one held by a tor server. Before sending the packet, it will be encrypted by each of the keys in the reverse order of the path of nodes they correspond with that are taken to the final destination. As they cross each tor node the layers of encryption are decrypted (peeled away like an onion). 
+* As the packet travels from the source to the first node, the only information that can be sniffed from it is the source IP address and the first node's IP address. 
+* As the peeling packet travels from node to node, the only information able to be sniffed are the IP addresses of those nodes.
+* When the peeled packet travels from the last node to the destination, the only information  able to be sniffed is the IP of the last node and the IP and destination port of the destination server.
 
 For the response packet, the process is reversed. Nodes three, two, and one encrypt the packet as it crosses them in that order. When the thrice encrypted response packet arrives back at Ubuntu-lan, it has all three symmetric keys required to decrypt its contents.
+
+This allows for travelling packets to only allow either the source or final destination of the communication to be visible to prying eyes, never both.
 ### What's the catch
 * One of the the big detractors from Tor is how incredibly slow it is. This is not a solution for everyday use. It should be used when anonymity is paramount.
 * Tor only works with TCP packets. No UDP or ICMP packets will travel over Tor.
