@@ -11,4 +11,4 @@ Syntax: `cewl [URL] -w [new wordlist file]`
 * Make sure that the supplied wordlist has **5 words or less**
 
 ## medusa
-* Command used in Lab 4-1: ` medusaa -h [ip address] -u [username] -P [rsmangler output file] -M [module(http or ssh)]`
+* Command used in Lab 4-1: ` medusa -h [ip address] -u [username] -P [rsmangler output file] -M [module(http or ssh)]`
